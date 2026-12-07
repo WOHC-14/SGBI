@@ -11,7 +11,7 @@
     <div style="display: flex; padding: 10px;" class="header">
         <div class="container">
             <h1>Sistema de Reservas</h1>
-            <p>Biblioteca Gil Blas Tejeira</p>
+            <p>Biblioteca Digitalizada</p>
         </div>
         <div class="container">
 <img style="height: 100px;" src="../img/up.png" alt="Logo UP">
