@@ -16,33 +16,33 @@ Capturas tomadas en entorno local con datos de prueba.
 
 **Reserva de un libro (paso 3 de 3).** Filtro por categoría, búsqueda por título, autor o código, selección del libro y tipo de reserva.
 
-![Formulario de reserva de un libro](docs/screenshots/02-reserva-libro.png)
+![Formulario de reserva de un libro](docs/screenshots/02-reserva-libros.png)
 
 ### Panel de bibliotecarios
 
 **Catálogo de libros.** Listado con filtros por categoría, estado y año.
 
-![Catálogo de libros con filtros](docs/screenshots/03-gestion-libros.png)
+![Catálogo de libros con filtros](docs/screenshots/04-gestion-recursos.png)
 
 **Reservas de computadoras.** Búsqueda y filtros, con turno, tipo de uso, registro de entrada y salida, y estado de cada reserva.
 
-![Control de reservas de computadoras](docs/screenshots/04-reservas-computadoras.png)
+![Control de reservas de computadoras](docs/screenshots/05-control-reservas.png)
 
 ### Estadísticas y reportes
 
 **Estadísticas.** Indicadores generales y tendencia de uso por día, con filtro por fechas.
 
-![Panel de estadísticas con gráfico de tendencia](docs/screenshots/05-estadisticas.png)
+![Panel de estadísticas con gráfico de tendencia](docs/screenshots/06-estadisticas-reportes.png)
 
 **Reporte en PDF.** Ejemplo de reporte de usuarios registrados, generado con FPDF.
 
-![Reporte PDF de usuarios registrados](docs/screenshots/06-reporte-pdf.png)
+![Reporte PDF de usuarios registrados](docs/screenshots/07-reporte-pdf.png)
 
 ### Administración
 
 **Panel de administración** (solo administradores). Gestión de bibliotecarios, facultades, carreras y copias de seguridad.
 
-![Panel de administración](docs/screenshots/07-panel-administracion.png)
+![Panel de administración](docs/screenshots/03-panel-administrativo.png)
 
 ## ¿Qué hace?
 
