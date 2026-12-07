@@ -1,0 +1,175 @@
+<?php
+session_start();
+
+
+if (!isset($_SESSION['bibliotecario'])) {
+    header('Location: ../index.php');
+    exit;
+}
+
+$esAdministrador = isset($_SESSION['bibliotecario']['es_administrador']) && $_SESSION['bibliotecario']['es_administrador'];
+
+
+$pageTitle = 'Estadísticas y Reportes';
+$activePage = 'estadisticas';
+$pageStyles = '
+   <style>
+   .chart-container {
+       position: relative;
+       width: 100%;
+   }
+   </style>
+   ';
+
+
+require_once 'templates/header.php'; 
+?>
+
+<div class="header">
+    <div class="container" style="margin-top: 20px;">
+        <?php display_flash_message(); ?>
+        <h1> Estadísticas y Análisis</h1>
+        <p>Panel de métricas e indicadores del sistema de biblioteca</p>
+    </div>
+</div>
+
+<div class="container">
+ 
+    <div class="card">
+        <h2><i class="fas fa-filter"></i> Filtros de Período</h2>
+        <div class="form-row" style="align-items: flex-end;">
+            <div class="form-group" style="flex: 1;">
+                <label for="stats_fecha_inicio">Fecha de Inicio</label>
+                <input type="date" id="stats_fecha_inicio" class="form-control">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="stats_fecha_fin">Fecha de Fin</label>
+                <input type="date" id="stats_fecha_fin" class="form-control">
+            </div>
+            <div class="form-group" style="flex-shrink: 0;">
+                <button id="btn_actualizar_stats" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i> Actualizar Estadísticas
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="dashboard-grid" id="kpis-container">
+        <div class="stat-card">
+            <p style="font-size: 0.9em; color: #6c757d; margin: 0;">Total Reservas</p>
+            <h3 id="kpi-total-reservas">-</h3>
+        </div>
+        <div class="stat-card">
+            <p style="font-size: 0.9em; color: #6c757d; margin: 0;">Libros Reservados</p>
+            <h3 id="kpi-total-libros">-</h3>
+        </div>
+        <div class="stat-card">
+            <p style="font-size: 0.9em; color: #6c757d; margin: 0;">PCs Utilizadas</p>
+            <h3 id="kpi-total-pcs">-</h3>
+        </div>
+        <div class="stat-card">
+            <p style="font-size: 0.9em; color: #6c757d; margin: 0;">Usuarios</p>
+            <h3 id="kpi-usuarios-activos">-</h3>
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h2><i class="fas fa-chart-line"></i> Tendencia de Uso por Día</h2>
+        <p style="color: #6c757d; font-size: 0.95em;">Evolución diaria de reservas de libros y computadoras</p>
+        <div class="chart-container">
+            <div id="graficoUsoGeneral"></div>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-chart-pie"></i> Reservas por Tipo de Usuario</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Distribución de reservas según perfil de usuario</p>
+            <div class="chart-container">
+                <div id="graficoTipoUsuario"></div>
+            </div>
+        </div>
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-building"></i> Reservas por Afiliación</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Distribución de usuarios según institución</p>
+            <div class="chart-container">
+                <div id="graficoAfiliacion"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-trophy"></i> Top 5 Libros Más Solicitados</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Títulos con mayor cantidad de reservas</p>
+            <div class="chart-container">
+                <div id="graficoTopLibros"></div>
+            </div>
+        </div>
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-graduation-cap"></i> Top 5 Facultades Más Activas</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Facultades con mayor uso del sistema</p>
+            <div class="chart-container">
+                <div id="graficoTopFacultades"></div>
+            </div>
+        </div>
+    </div>
+
+   <div class="form-row">
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-clock"></i> Uso de PCs por Turno</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Distribución de reservas de computadoras</p>
+            <div class="chart-container">
+                <div id="graficoTurnosPC"></div> 
+            </div>
+        </div>
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-hourglass-half"></i> Uso de Libros por Turno</h2> <p style="color: #6c757d; font-size: 0.9em;">Distribución de reservas de libros</p>
+            <div class="chart-container">
+                <div id="graficoTurnosLibros"></div> 
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-desktop"></i> Tipos de Uso de PCs</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Propósitos de uso de las computadoras</p>
+            <div class="chart-container">
+                <div id="graficoTiposUso"></div>
+            </div>
+        </div>
+        <div class="card" style="flex: 1;">
+            <h2><i class="fas fa-book-reader"></i> Tipos de Reserva de Libros</h2>
+            <p style="color: #6c757d; font-size: 0.9em;">Préstamo externo vs. consulta en sala</p>
+            <div class="chart-container">
+                <div id="graficoTiposReserva"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><i class="fas fa-tags"></i> Categorías Más Consultadas</h2>
+        <p style="color: #6c757d; font-size: 0.9em;">Distribución de reservas por categoría de libro</p>
+        <div class="chart-container">
+            <div id="graficoCategorias"></div>
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h2><i class="fas fa-balance-scale"></i> Comparación: Origen de Reservas</h2>
+        <p style="color: #6c757d; font-size: 0.95em;">Reservas realizadas por el usuario (cliente) vs. registradas por administrador</p>
+        <div class="chart-container">
+            <div id="graficoOrigenReservas"></div>
+        </div>
+    </div>
+</div>
+
+<?php 
+
+require_once 'templates/footer.php'; 
+?>

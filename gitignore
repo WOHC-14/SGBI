@@ -1,0 +1,23 @@
+# Volcados completos de la base de datos (solo se publica database/schema.sql)
+/*.sql
+
+# Copias de seguridad generadas por el sistema
+BibliotecaBackups/
+backups/
+*.zip
+
+# Variables de entorno
+.env
+.env.*
+
+# Registros y temporales
+*.log
+*.tmp
+*.bak
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
